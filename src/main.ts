@@ -1,4 +1,3 @@
-
 import './style.css'
 
 const appName: string = import.meta.env.VITE_APP_NAME || 'CampusTask'
@@ -124,7 +123,6 @@ function renderTaskGroup(
   if (taskItems.length === 0) {
     container.innerHTML = `
       <div class="empty-state">
-        <span>🌷</span>
         <h3>Belum ada tugas</h3>
         <p>${emptyMessage}</p>
       </div>
@@ -141,8 +139,8 @@ function renderTaskGroup(
 
         <h3>${escapeHTML(task.title)}</h3>
 
-        <p>📚 ${escapeHTML(task.course)}</p>
-        <p>📅 Deadline: ${escapeHTML(formatDeadline(task.deadline))}</p>
+        <p>${escapeHTML(task.course)}</p>
+        <p>Deadline: ${escapeHTML(formatDeadline(task.deadline))}</p>
       </div>
 
       <div class="task-actions">
@@ -203,7 +201,7 @@ function renderTasks(): void {
 
   progressCaption.textContent = tasks.length === 0
     ? 'Belum ada tugas. Yuk, tambahkan tugas pertamamu!'
-    : `${done.length} dari ${tasks.length} tugas sudah selesai. Semangat! 💙`
+    : `${done.length} dari ${tasks.length} tugas sudah selesai.`
 
   progressDone.textContent = String(done.length)
   progressPending.textContent = String(pending.length)
@@ -260,7 +258,7 @@ app.innerHTML = `
 
     <aside class="sidebar">
       <div class="sidebar-brand">
-        <div class="brand-icon">🎓</div>
+        <div class="brand-icon">CT</div>
         <div>
           <h2>${escapeHTML(appName)}</h2>
           <span>Student Workspace</span>
@@ -271,28 +269,27 @@ app.innerHTML = `
         <p class="menu-label">MENU UTAMA</p>
 
         <a href="#" class="nav-link active" data-view="dashboard">
-          </span> Dashboard
+          <span class="nav-indicator"></span> Dashboard
         </a>
 
         <a href="#" class="nav-link" data-view="pending">
-          </span> Belum Selesai
+          <span class="nav-indicator"></span> Belum Selesai
           <span class="nav-count" id="sidebar-pending">0</span>
         </a>
 
         <a href="#" class="nav-link" data-view="done">
-          </span> Selesai
+          <span class="nav-indicator"></span> Selesai
           <span class="nav-count" id="sidebar-done">0</span>
         </a>
 
         <a href="#" class="nav-link" data-view="add">
-          <span>➕</span> Tambah Tugas
+          <span class="nav-indicator"></span> Tambah Tugas
         </a>
       </div>
 
       <div class="sidebar-bottom">
-        <div class="sidebar-decoration">💜</div>
-        <p>Small steps every day lead to big achievements.</p>
-        <span>Keep going!</span>
+        <p>Atur tugas kuliah dengan lebih terarah.</p>
+        <span>CampusTask · ${escapeHTML(appVersion)}</span>
       </div>
     </aside>
 
@@ -317,7 +314,7 @@ app.innerHTML = `
 
         <section class="welcome-card">
           <div>
-            <span class="welcome-label">WELCOME BACK </span>
+            <span class="welcome-label">WELCOME BACK</span>
             <h2>Halo, Nadhifa!</h2>
             <p>
               Siap menyelesaikan tugas kuliah hari ini?
@@ -328,7 +325,7 @@ app.innerHTML = `
             </a>
           </div>
 
-          <div class="welcome-illustration">📚</div>
+          <div class="welcome-illustration" aria-hidden="true">CT</div>
         </section>
 
         <section class="overview-section">
@@ -341,21 +338,21 @@ app.innerHTML = `
 
           <div class="statistics">
             <div class="stat-card stat-blue">
-              <div class="stat-icon">📋</div>
+              <div class="stat-icon">01</div>
               <span>Total Tugas</span>
               <strong id="total-tasks">0</strong>
               <small>Semua tugas kuliah</small>
             </div>
 
             <div class="stat-card stat-purple">
-              <div class="stat-icon">📝</div>
+              <div class="stat-icon">02</div>
               <span>Belum Selesai</span>
               <strong id="pending-tasks">0</strong>
               <small>Perlu dikerjakan</small>
             </div>
 
             <div class="stat-card stat-green">
-              <div class="stat-icon">🌷</div>
+              <div class="stat-icon">03</div>
               <span>Selesai</span>
               <strong id="completed-tasks">0</strong>
               <small>Berhasil diselesaikan</small>
@@ -414,7 +411,7 @@ app.innerHTML = `
           <div class="section-title">
             <div>
               <h2>Tugas Selesai</h2>
-              <p>Yeay! Ini tugas yang sudah berhasil kamu selesaikan.</p>
+              <p>Daftar tugas yang sudah berhasil kamu selesaikan.</p>
             </div>
             <span class="section-count" id="done-count">0</span>
           </div>
